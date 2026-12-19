@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Almost done – Knipfabriek</title><link rel="stylesheet" href="style.css"></head><body>
+<header><nav><a class="brand" href="index.html">Knipfabriek</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav></header><main>
+<h1 id="title">Almost done</h1>
+<p id="msg">Copy the address below, go back to Clipper and paste it there.</p>
+<p><code id="url"></code></p>
+<p><button id="copy" type="button" style="font:inherit;padding:10px 18px;border:0;border-radius:8px;background:var(--accent);color:#fff;cursor:pointer">Copy / Kopieer</button> <span id="ok" class="muted"></span></p>
+<p class="muted">Bijna klaar: kopieer dit adres en plak het in Clipper.</p>
+<script>
+var p=new URLSearchParams(location.search),u=location.href,e=p.get('error');
+document.getElementById('url').textContent=u;
+if(e){document.getElementById('title').textContent='Connecting failed';document.getElementById('msg').textContent=(p.get('error_description')||e)+' – try again in Clipper.';}
+document.getElementById('copy').onclick=function(){
+ var done=function(){document.getElementById('ok').textContent='Copied / Gekopieerd';};
+ if(navigator.clipboard){navigator.clipboard.writeText(u).then(done,function(){prompt('Copy:',u);});}else{prompt('Copy:',u);}
+};
+</script>
+</main><footer>&copy; 2026 Knipfabriek &middot; Contact: <a href="mailto:admin@knipfabriek.com">admin@knipfabriek.com</a></footer></body></html>
